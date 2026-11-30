@@ -1,0 +1,431 @@
+
+/* =========================
+   전체 기본 설정
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 30px 20px;
+    font-family: "맑은 고딕", sans-serif;
+    background-color: #f5f5f2;
+    color: #333333;
+}
+
+.container {
+    max-width: 650px;
+    margin: 0 auto;
+}
+
+/* =========================
+   제목 및 모찌 캐릭터
+========================= */
+
+header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 40px;
+    font-weight: 900;
+    color: #c58a19;
+    letter-spacing: -2px;
+    margin: 8px 0;
+}
+
+header p {
+    font-size: 14px;
+    color: #96846b;
+    margin: 8px 0 20px;
+}
+
+.mascot {
+    width: 280px;
+    max-width: 100%;
+    margin: 0 auto 12px;
+    animation: floating 3s ease-in-out infinite;
+}
+
+.mascot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 24px;
+}
+
+/* 모찌 움직임 */
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-7px);
+    }
+}
+
+/* 모찌 말풍선 */
+.speech-bubble {
+    position: relative;
+    display: inline-block;
+    padding: 12px 22px;
+    background-color: #ffffff;
+    border: 1px solid #eee2c5;
+    border-radius: 18px;
+    color: #8b6a35;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* =========================
+   공통 카드 디자인
+========================= */
+
+.input-section,
+.summary-section,
+.list-section {
+    background-color: #ffffff;
+    padding: 28px;
+    margin-bottom: 24px;
+    border-radius: 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    border: 1px solid #eeeeee;
+}
+
+h2 {
+    margin: 0 0 24px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #333333;
+}
+
+/* =========================
+   입력 영역
+========================= */
+
+.input-section {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.input-section h2 {
+    grid-column: 1 / -1;
+    margin-bottom: 4px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+/* 금액 입력칸 전체 너비 */
+.input-group:nth-last-child(2) {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-size: 14px;
+    font-weight: bold;
+    color: #666666;
+}
+
+input,
+select {
+    width: 100%;
+    min-width: 0;
+    height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    background-color: #fafafa;
+    font-family: inherit;
+    font-size: 15px;
+    color: #333333;
+    transition: all 0.2s ease;
+}
+
+input::placeholder {
+    color: #aaaaaa;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    background-color: #ffffff;
+    border-color: #e6b545;
+    box-shadow: 0 0 0 3px #fff2d1;
+}
+
+/* =========================
+   추가 버튼
+========================= */
+
+#add-btn {
+    grid-column: 1 / -1;
+    width: 100%;
+    padding: 15px;
+    margin-top: 4px;
+    border: none;
+    border-radius: 12px;
+    background-color: #ffcf57;
+    color: #614511;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#add-btn:hover {
+    background-color: #f6ba35;
+}
+
+#add-btn:active {
+    transform: scale(0.98);
+}
+
+#add-btn:focus-visible {
+    outline: 3px solid #ac7718;
+    outline-offset: 3px;
+}
+
+/* =========================
+   수입 · 지출 요약 영역
+========================= */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.summary-item {
+    background-color: #f8f8f6;
+    border: 1px solid #eeeeee;
+    border-radius: 14px;
+    padding: 16px 10px;
+    min-width: 0;
+}
+
+/* 요약 항목 제목 */
+.summary-item span {
+    display: block;
+    color: #666666;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+/* 요약 항목 금액 */
+.summary-item strong {
+    display: block;
+    font-size: 20px;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+/* 합계 카드 */
+.balance-item {
+    background-color: #fff7df;
+    border-color: #f1e2b9;
+}
+
+#total-balance {
+    color: #805b16;
+}
+
+/* 잔액이 마이너스일 경우 */
+#total-balance.negative {
+    color: #dc2626;
+}
+
+/* =========================
+   내역 목록
+========================= */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+/* 표 제목 */
+th {
+    padding: 14px 10px;
+    background-color: #f5f5f5;
+    color: #777777;
+    font-size: 13px;
+    text-align: center;
+}
+
+th:first-child {
+    border-radius: 10px 0 0 10px;
+}
+
+th:last-child {
+    border-radius: 0 10px 10px 0;
+}
+
+/* 표 내용 */
+td {
+    padding: 16px 10px;
+    text-align: center;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+/* 금액 오른쪽 정렬 */
+td.amount-cell {
+    text-align: right;
+}
+
+/* 마우스를 올렸을 때 */
+tbody tr:hover {
+    background-color: #fffdf6;
+}
+
+/* 수입 - 파란색 */
+.income {
+    color: #2563eb;
+    font-weight: bold;
+}
+
+/* 지출 - 빨간색 */
+.expense {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+/* 내역이 없을 때 */
+#empty-message td {
+    padding: 45px 10px;
+    text-align: center;
+    color: #999999;
+    font-size: 14px;
+    font-weight: normal;
+    border-bottom: none;
+}
+
+.empty-icon {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+/* =========================
+   휴지통 삭제 버튼
+========================= */
+
+.delete-btn {
+    border: 1px solid #eeeeee;
+    background-color: #f8f8f8;
+    border-radius: 9px;
+    padding: 7px 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background-color: #ffe9e9;
+    border-color: #f2c4c4;
+}
+
+.delete-btn:focus-visible {
+    outline: 2px solid #ac7718;
+    outline-offset: 2px;
+}
+
+/* =========================
+   모바일 반응형
+========================= */
+
+@media (max-width: 600px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    header h1 {
+        font-size: 34px;
+    }
+
+    .mascot {
+        width: 240px;
+    }
+
+    .input-section,
+    .summary-section,
+    .list-section {
+        padding: 20px;
+        border-radius: 18px;
+    }
+
+    .input-section {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    h2 {
+        font-size: 18px;
+    }
+
+    input,
+    select {
+        font-size: 16px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th,
+    td {
+        padding: 12px 8px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .summary-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .summary-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .summary-item span {
+        margin-bottom: 0;
+    }
+
+    .summary-item strong {
+        font-size: 17px;
+        text-align: right;
+    }
+}
+
+/* 움직임 감소 설정 지원 */
+@media (prefers-reduced-motion: reduce) {
+
+    .mascot {
+        animation: none;
+    }
+
+    input,
+    select,
+    #add-btn {
+        transition: none;
+    }
+}
