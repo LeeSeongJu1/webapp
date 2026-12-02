@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ko">
 <head>
@@ -11,368 +10,406 @@
 
     <main class="container">
 
-        <!-- 제목 및 모찌 캐릭터 -->
-        <header>
+        <!-- 로그인 상태 확인 -->
+        <p id="auth-loading" role="status">
+            로그인 상태를 확인하고 있어요...
+        </p>
 
-            <div class="mascot">
+        <!-- 로그인 전 화면 -->
+        <section id="auth-section" class="auth-section" hidden>
 
-                <!-- 이미지 파일이 필요 없는 SVG 모찌 -->
-                <svg viewBox="0 0 220 210"
-                     width="190"
-                     height="182"
-                     role="img"
-                     aria-label="금화를 안고 있는 귀여운 모찌">
+            <h1 class="auth-title">모찌의 가계부</h1>
 
-                    <!-- 바닥 그림자 -->
-                    <ellipse cx="110" cy="196"
-                             rx="78" ry="8"
-                             fill="#e5e0d7"/>
+            <p class="auth-subtitle">
+                기록하는 재미, 모으는 행복.
+            </p>
 
-                    <!-- 꼬리 -->
-                    <path d="M151 175 Q209 185 201 141
-                             Q195 120 183 143
-                             Q194 163 155 155"
-                          fill="#939099"
-                          stroke="#77727e"
-                          stroke-width="3"
-                          stroke-linecap="round"/>
+            <h2>🔐 로그인 / 회원가입</h2>
 
-                    <!-- 꼬리 줄무늬 -->
-                    <path d="M187 138 L202 148
-                             M184 162 L194 173"
-                          stroke="#66616b"
-                          stroke-width="8"
-                          stroke-linecap="round"/>
+            <form id="auth-form">
 
-                    <!-- 몸통 -->
-                    <ellipse cx="110" cy="151"
-                             rx="56" ry="46"
-                             fill="#b5b0ac"/>
-
-                    <!-- 배 -->
-                    <ellipse cx="110" cy="155"
-                             rx="43" ry="38"
-                             fill="#f5eadb"/>
-
-                    <!-- 귀 -->
-                    <path d="M44 66 Q32 10 44 14
-                             Q69 17 91 44
-                             M129 44 Q151 17 176 14
-                             Q188 10 176 66"
-                          fill="#96919b"
-                          stroke="#77717c"
-                          stroke-width="2.5"
-                          stroke-linejoin="round"/>
-
-                    <!-- 귀 안쪽 -->
-                    <path d="M48 27 Q50 46 57 57 L76 43Z
-                             M172 27 Q170 46 163 57 L144 43Z"
-                          fill="#e6b6bc"/>
-
-                    <!-- 동글동글한 얼굴 -->
-                    <path d="M40 76
-                             Q34 35 110 33
-                             Q186 35 180 76
-                             L190 91 L181 96
-                             L190 105 L176 113
-                             L178 122
-                             Q110 153 42 122
-                             L44 113 L30 105
-                             L39 96 L30 91Z"
-                          fill="#c0bab8"
-                          stroke="#817b83"
-                          stroke-width="2"
-                          stroke-linejoin="round"/>
-
-                    <!-- 이마 줄무늬 -->
-                    <path d="M83 37 L96 61 L101 34
-                             M106 34 L110 65 L121 34
-                             M131 36 L126 59 L146 41"
-                          fill="#77717e"/>
-
-                    <!-- 얼굴 줄무늬 -->
-                    <path d="M39 77 L62 85
-                             M39 94 L56 99
-                             M181 77 L158 85
-                             M181 94 L164 99"
-                          stroke="#817984"
-                          stroke-width="6"
-                          stroke-linecap="round"/>
-
-                    <!-- 입 주변의 크림색 털 -->
-                    <ellipse cx="110" cy="112"
-                             rx="50" ry="26"
-                             fill="#f6ebdf"/>
-
-                    <!-- 왼쪽 눈 -->
-                    <ellipse cx="79" cy="83"
-                             rx="24" ry="27"
-                             fill="#4d4752"/>
-
-                    <ellipse cx="79" cy="85"
-                             rx="20" ry="23"
-                             fill="#89bedb"/>
-
-                    <ellipse cx="79" cy="82"
-                             rx="12" ry="18"
-                             fill="#344451"/>
-
-                    <circle cx="72" cy="73"
-                            r="8" fill="white"/>
-
-                    <circle cx="87" cy="95"
-                            r="4" fill="white"/>
-
-                    <!-- 오른쪽 눈 -->
-                    <ellipse cx="141" cy="83"
-                             rx="24" ry="27"
-                             fill="#4d4752"/>
-
-                    <ellipse cx="141" cy="85"
-                             rx="20" ry="23"
-                             fill="#89bedb"/>
-
-                    <ellipse cx="141" cy="82"
-                             rx="12" ry="18"
-                             fill="#344451"/>
-
-                    <circle cx="134" cy="73"
-                            r="8" fill="white"/>
-
-                    <circle cx="149" cy="95"
-                            r="4" fill="white"/>
-
-                    <!-- 분홍색 볼 -->
-                    <ellipse cx="60" cy="112"
-                             rx="12" ry="7"
-                             fill="#eda8b2"/>
-
-                    <ellipse cx="160" cy="112"
-                             rx="12" ry="7"
-                             fill="#eda8b2"/>
-
-                    <!-- 코 -->
-                    <path d="M102 109
-                             Q110 104 118 109
-                             L110 116Z"
-                          fill="#c48793"/>
-
-                    <!-- 웃는 입 -->
-                    <path d="M96 119
-                             Q104 126 110 118
-                             Q116 126 124 119"
-                          fill="none"
-                          stroke="#75606a"
-                          stroke-width="2.5"
-                          stroke-linecap="round"/>
-
-                    <!-- 살짝 나온 혀 -->
-                    <path d="M105 123 Q110 136 117 123"
-                          fill="#ed9ba9"/>
-
-                    <!-- 수염 -->
-                    <path d="M61 116 L32 111
-                             M61 122 L31 126
-                             M159 116 L188 111
-                             M159 122 L189 126"
-                          stroke="#92858a"
-                          stroke-width="1.5"
-                          stroke-linecap="round"/>
-
-                    <!-- 뒷발 -->
-                    <ellipse cx="72" cy="181"
-                             rx="25" ry="15"
-                             fill="#f5eadb"
-                             stroke="#b2a6a2"
-                             stroke-width="2"/>
-
-                    <ellipse cx="148" cy="181"
-                             rx="25" ry="15"
-                             fill="#f5eadb"
-                             stroke="#b2a6a2"
-                             stroke-width="2"/>
-
-                    <!-- 금화 -->
-                    <circle cx="113" cy="156"
-                            r="32"
-                            fill="#dca12b"/>
-
-                    <circle cx="110" cy="153"
-                            r="32"
-                            fill="#ffd464"
-                            stroke="#dca12b"
-                            stroke-width="3"/>
-
-                    <circle cx="110" cy="153"
-                            r="25"
-                            fill="#ffe99d"
-                            stroke="#e5b43b"
-                            stroke-width="2"
-                            stroke-dasharray="4 3"/>
-
-                    <!-- 원화 표시 -->
-                    <text x="110" y="164"
-                          text-anchor="middle"
-                          font-size="32"
-                          font-weight="bold"
-                          fill="#bd861d">₩</text>
-
-                    <!-- 금화를 안고 있는 앞발 -->
-                    <ellipse cx="80" cy="156"
-                             rx="15" ry="19"
-                             fill="#f5eadb"
-                             stroke="#b2a6a2"
-                             stroke-width="2"
-                             transform="rotate(-25 80 156)"/>
-
-                    <ellipse cx="140" cy="156"
-                             rx="15" ry="19"
-                             fill="#f5eadb"
-                             stroke="#b2a6a2"
-                             stroke-width="2"
-                             transform="rotate(25 140 156)"/>
-
-                    <!-- 반짝이 -->
-                    <path d="M24 24 L28 35 L39 39
-                             L28 43 L24 54 L20 43
-                             L9 39 L20 35Z"
-                          fill="#efc34c"/>
-
-                    <path d="M199 49 L203 60 L214 64
-                             L203 68 L199 79 L195 68
-                             L184 64 L195 60Z"
-                          fill="#efc34c"/>
-
-                    <!-- 분홍색 하트 -->
-                    <path d="M188 17
-                             C179 5 165 17 188 32
-                             C211 17 197 5 188 17"
-                          fill="#ed9bac"/>
-
-                </svg>
-
-            </div>
-
-            <h1>모찌의 가계부</h1>
-            <p>기록하는 재미, 모으는 행복.</p>
-
-            <div class="speech-bubble">
-                안녕! 나는 모찌야! 🐾<br>
-                오늘도 쏠쏠하게 모아보자냥!
-            </div>
-
-        </header>
-
-        <!-- 입력 영역 -->
-        <section class="input-section">
-            <h2>✏️ 수입 / 지출 입력</h2>
-
-            <div class="input-group">
-                <label for="date">날짜</label>
-                <input type="date" id="date">
-            </div>
-
-            <div class="input-group">
-                <label for="type">구분</label>
-                <select id="type">
-                    <option value="expense">지출</option>
-                    <option value="income">수입</option>
-                </select>
-            </div>
-
-            <div class="input-group">
-                <label for="category">카테고리</label>
-                <select id="category">
-                    <option value="식비">🍚 식비</option>
-                    <option value="교통">🚌 교통</option>
-                    <option value="쇼핑">🛍️ 쇼핑</option>
-                    <option value="생활">🏠 생활</option>
-                    <option value="기타">📦 기타</option>
-                </select>
-            </div>
-
-            <div class="input-group">
-                <label for="description">내용</label>
-                <input type="text"
-                       id="description"
-                       placeholder="예: 점심 식사, 아르바이트 월급">
-            </div>
-
-            <div class="input-group">
-                <label for="amount">금액</label>
-                <input type="number"
-                       id="amount"
-                       placeholder="금액을 입력하세요"
-                       min="1"
-                       step="1">
-            </div>
-
-            <button type="button" id="add-btn">
-                ＋ 추가
-            </button>
-        </section>
-
-        <!-- 수입 및 지출 요약 영역 -->
-        <section class="summary-section">
-            <h2>💰 수입 · 지출 요약</h2>
-
-            <div class="summary-grid" aria-live="polite">
-
-                <div class="summary-item">
-                    <span>총수입</span>
-                    <strong id="total-income" class="income">
-                        0원
-                    </strong>
+                <div class="input-group">
+                    <label for="email">이메일</label>
+                    <input type="email"
+                           id="email"
+                           placeholder="이메일을 입력하세요"
+                           autocomplete="email"
+                           required>
                 </div>
 
-                <div class="summary-item">
-                    <span>총지출</span>
-                    <strong id="total-expense" class="expense">
-                        0원
-                    </strong>
+                <div class="input-group">
+                    <label for="password">비밀번호</label>
+                    <input type="password"
+                           id="password"
+                           placeholder="비밀번호를 입력하세요"
+                           autocomplete="current-password"
+                           required>
                 </div>
 
-                <div class="summary-item balance-item">
-                    <span>합계 (잔액)</span>
-                    <strong id="total-balance">
-                        0원
-                    </strong>
+                <button type="submit" id="login-btn">
+                    로그인
+                </button>
+
+                <button type="submit" id="signup-btn">
+                    회원가입
+                </button>
+
+            </form>
+
+            <!-- 인증 결과 메시지 -->
+            <p id="auth-message" role="status"></p>
+
+        </section>
+
+
+        <!-- 로그인 후에만 표시되는 가계부 -->
+        <div id="app-section" hidden>
+
+            <!-- 제목 및 기존 모찌 캐릭터 -->
+            <header>
+
+                <div class="mascot">
+
+                    <svg viewBox="0 0 220 210"
+                         width="190"
+                         height="182"
+                         role="img"
+                         aria-label="금화를 안고 있는 귀여운 모찌">
+
+                        <!-- 바닥 그림자 -->
+                        <ellipse cx="110" cy="196" rx="78" ry="8"
+                                 fill="#e5e0d7"/>
+
+                        <!-- 꼬리 -->
+                        <path d="M151 175 Q209 185 201 141
+                                 Q195 120 183 143 Q194 163 155 155"
+                              fill="#939099"
+                              stroke="#77727e"
+                              stroke-width="3"
+                              stroke-linecap="round"/>
+
+                        <!-- 꼬리 줄무늬 -->
+                        <path d="M187 138 L202 148 M184 162 L194 173"
+                              stroke="#66616b"
+                              stroke-width="8"
+                              stroke-linecap="round"/>
+
+                        <!-- 몸통 및 배 -->
+                        <ellipse cx="110" cy="151" rx="56" ry="46"
+                                 fill="#b5b0ac"/>
+                        <ellipse cx="110" cy="155" rx="43" ry="38"
+                                 fill="#f5eadb"/>
+
+                        <!-- 귀 -->
+                        <path d="M44 66 Q32 10 44 14 Q69 17 91 44
+                                 M129 44 Q151 17 176 14 Q188 10 176 66"
+                              fill="#96919b"
+                              stroke="#77717c"
+                              stroke-width="2.5"
+                              stroke-linejoin="round"/>
+
+                        <!-- 귀 안쪽 -->
+                        <path d="M48 27 Q50 46 57 57 L76 43Z
+                                 M172 27 Q170 46 163 57 L144 43Z"
+                              fill="#e6b6bc"/>
+
+                        <!-- 얼굴 -->
+                        <path d="M40 76 Q34 35 110 33 Q186 35 180 76
+                                 L190 91 L181 96 L190 105 L176 113
+                                 L178 122 Q110 153 42 122 L44 113
+                                 L30 105 L39 96 L30 91Z"
+                              fill="#c0bab8"
+                              stroke="#817b83"
+                              stroke-width="2"
+                              stroke-linejoin="round"/>
+
+                        <!-- 이마 줄무늬 -->
+                        <path d="M83 37 L96 61 L101 34
+                                 M106 34 L110 65 L121 34
+                                 M131 36 L126 59 L146 41"
+                              fill="#77717e"/>
+
+                        <!-- 얼굴 줄무늬 -->
+                        <path d="M39 77 L62 85 M39 94 L56 99
+                                 M181 77 L158 85 M181 94 L164 99"
+                              stroke="#817984"
+                              stroke-width="6"
+                              stroke-linecap="round"/>
+
+                        <!-- 입 주변 -->
+                        <ellipse cx="110" cy="112" rx="50" ry="26"
+                                 fill="#f6ebdf"/>
+
+                        <!-- 왼쪽 눈 -->
+                        <ellipse cx="79" cy="83" rx="24" ry="27"
+                                 fill="#4d4752"/>
+                        <ellipse cx="79" cy="85" rx="20" ry="23"
+                                 fill="#89bedb"/>
+                        <ellipse cx="79" cy="82" rx="12" ry="18"
+                                 fill="#344451"/>
+                        <circle cx="72" cy="73" r="8" fill="white"/>
+                        <circle cx="87" cy="95" r="4" fill="white"/>
+
+                        <!-- 오른쪽 눈 -->
+                        <ellipse cx="141" cy="83" rx="24" ry="27"
+                                 fill="#4d4752"/>
+                        <ellipse cx="141" cy="85" rx="20" ry="23"
+                                 fill="#89bedb"/>
+                        <ellipse cx="141" cy="82" rx="12" ry="18"
+                                 fill="#344451"/>
+                        <circle cx="134" cy="73" r="8" fill="white"/>
+                        <circle cx="149" cy="95" r="4" fill="white"/>
+
+                        <!-- 분홍색 볼 -->
+                        <ellipse cx="60" cy="112" rx="12" ry="7"
+                                 fill="#eda8b2"/>
+                        <ellipse cx="160" cy="112" rx="12" ry="7"
+                                 fill="#eda8b2"/>
+
+                        <!-- 코 -->
+                        <path d="M102 109 Q110 104 118 109 L110 116Z"
+                              fill="#c48793"/>
+
+                        <!-- 웃는 입 -->
+                        <path d="M96 119 Q104 126 110 118 Q116 126 124 119"
+                              fill="none"
+                              stroke="#75606a"
+                              stroke-width="2.5"
+                              stroke-linecap="round"/>
+
+                        <!-- 혀 -->
+                        <path d="M105 123 Q110 136 117 123"
+                              fill="#ed9ba9"/>
+
+                        <!-- 수염 -->
+                        <path d="M61 116 L32 111 M61 122 L31 126
+                                 M159 116 L188 111 M159 122 L189 126"
+                              stroke="#92858a"
+                              stroke-width="1.5"
+                              stroke-linecap="round"/>
+
+                        <!-- 뒷발 -->
+                        <ellipse cx="72" cy="181" rx="25" ry="15"
+                                 fill="#f5eadb"
+                                 stroke="#b2a6a2"
+                                 stroke-width="2"/>
+
+                        <ellipse cx="148" cy="181" rx="25" ry="15"
+                                 fill="#f5eadb"
+                                 stroke="#b2a6a2"
+                                 stroke-width="2"/>
+
+                        <!-- 금화 -->
+                        <circle cx="113" cy="156" r="32"
+                                fill="#dca12b"/>
+
+                        <circle cx="110" cy="153" r="32"
+                                fill="#ffd464"
+                                stroke="#dca12b"
+                                stroke-width="3"/>
+
+                        <circle cx="110" cy="153" r="25"
+                                fill="#ffe99d"
+                                stroke="#e5b43b"
+                                stroke-width="2"
+                                stroke-dasharray="4 3"/>
+
+                        <!-- 원화 표시 -->
+                        <text x="110" y="164"
+                              text-anchor="middle"
+                              font-size="32"
+                              font-weight="bold"
+                              fill="#bd861d">₩</text>
+
+                        <!-- 앞발 -->
+                        <ellipse cx="80" cy="156" rx="15" ry="19"
+                                 fill="#f5eadb"
+                                 stroke="#b2a6a2"
+                                 stroke-width="2"
+                                 transform="rotate(-25 80 156)"/>
+
+                        <ellipse cx="140" cy="156" rx="15" ry="19"
+                                 fill="#f5eadb"
+                                 stroke="#b2a6a2"
+                                 stroke-width="2"
+                                 transform="rotate(25 140 156)"/>
+
+                        <!-- 반짝이 -->
+                        <path d="M24 24 L28 35 L39 39 L28 43
+                                 L24 54 L20 43 L9 39 L20 35Z"
+                              fill="#efc34c"/>
+
+                        <path d="M199 49 L203 60 L214 64 L203 68
+                                 L199 79 L195 68 L184 64 L195 60Z"
+                              fill="#efc34c"/>
+
+                        <!-- 분홍색 하트 -->
+                        <path d="M188 17 C179 5 165 17 188 32
+                                 C211 17 197 5 188 17"
+                              fill="#ed9bac"/>
+
+                    </svg>
+
                 </div>
 
-            </div>
-        </section>
+                <h1>모찌의 가계부</h1>
 
-        <!-- 내역 목록 영역 -->
-        <section class="list-section">
-            <h2>📒 내역 목록</h2>
+                <p>기록하는 재미, 모으는 행복.</p>
 
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>날짜</th>
-                            <th>구분</th>
-                            <th>카테고리</th>
-                            <th>내용</th>
-                            <th>금액</th>
-                            <th>삭제</th>
-                        </tr>
-                    </thead>
+                <div class="speech-bubble">
+                    안녕! 나는 모찌야! 🐾<br>
+                    오늘도 쏠쏠하게 모아보자냥!
+                </div>
 
-                    <tbody id="transaction-list">
-                        <tr id="empty-message">
-                            <td colspan="6">
-                                <div class="empty-icon">🐾</div>
-                                아직 내역이 없어요
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </section>
+            </header>
+
+
+            <!-- 로그인 사용자 정보 -->
+            <section class="user-section">
+
+                <div class="user-info">
+                    <span>🐾 환영합니다!</span>
+                    <strong id="user-email"></strong>
+                </div>
+
+                <button type="button" id="logout-btn">
+                    로그아웃
+                </button>
+
+            </section>
+
+
+            <!-- 수입 및 지출 입력 영역 -->
+            <section class="input-section">
+
+                <h2>✏️ 수입 / 지출 입력</h2>
+
+                <div class="input-group">
+                    <label for="date">날짜</label>
+                    <input type="date" id="date">
+                </div>
+
+                <div class="input-group">
+                    <label for="type">구분</label>
+                    <select id="type">
+                        <option value="expense">지출</option>
+                        <option value="income">수입</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="category">카테고리</label>
+                    <select id="category">
+                        <option value="식비">🍚 식비</option>
+                        <option value="교통">🚌 교통</option>
+                        <option value="쇼핑">🛍️ 쇼핑</option>
+                        <option value="생활">🏠 생활</option>
+                        <option value="기타">📦 기타</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="description">내용</label>
+                    <input type="text"
+                           id="description"
+                           placeholder="예: 점심 식사, 아르바이트 월급">
+                </div>
+
+                <div class="input-group">
+                    <label for="amount">금액</label>
+                    <input type="number"
+                           id="amount"
+                           placeholder="금액을 입력하세요"
+                           min="1"
+                           step="1">
+                </div>
+
+                <button type="button" id="add-btn">
+                    ＋ 추가
+                </button>
+
+            </section>
+
+
+            <!-- 수입 및 지출 요약 -->
+            <section class="summary-section">
+
+                <h2>💰 수입 · 지출 요약</h2>
+
+                <div class="summary-grid" aria-live="polite">
+
+                    <div class="summary-item">
+                        <span>총수입</span>
+                        <strong id="total-income" class="income">
+                            0원
+                        </strong>
+                    </div>
+
+                    <div class="summary-item">
+                        <span>총지출</span>
+                        <strong id="total-expense" class="expense">
+                            0원
+                        </strong>
+                    </div>
+
+                    <div class="summary-item balance-item">
+                        <span>합계 (잔액)</span>
+                        <strong id="total-balance">
+                            0원
+                        </strong>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- 내역 목록 -->
+            <section class="list-section">
+
+                <h2>📒 내역 목록</h2>
+
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>날짜</th>
+                                <th>구분</th>
+                                <th>카테고리</th>
+                                <th>내용</th>
+                                <th>금액</th>
+                                <th>삭제</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="transaction-list">
+
+                            <tr id="empty-message">
+                                <td colspan="6">
+                                    <div class="empty-icon">🐾</div>
+                                    아직 내역이 없어요
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </div>
 
     </main>
 
+    <!-- Supabase 라이브러리를 CDN으로 불러오기 -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- 가계부 자바스크립트 -->
     <script src="script.js"></script>
+
 </body>
 </html>

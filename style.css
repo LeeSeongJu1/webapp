@@ -1,10 +1,14 @@
-
 /* =========================
    전체 기본 설정
 ========================= */
 
 * {
     box-sizing: border-box;
+}
+
+/* 로그인 상태에 따라 화면 숨기기 */
+[hidden] {
+    display: none !important;
 }
 
 body {
@@ -19,6 +23,7 @@ body {
     max-width: 650px;
     margin: 0 auto;
 }
+
 
 /* =========================
    제목 및 모찌 캐릭터
@@ -81,13 +86,15 @@ header p {
     line-height: 1.8;
 }
 
+
 /* =========================
    공통 카드 디자인
 ========================= */
 
 .input-section,
 .summary-section,
-.list-section {
+.list-section,
+.auth-section {
     background-color: #ffffff;
     padding: 28px;
     margin-bottom: 24px;
@@ -102,6 +109,7 @@ h2 {
     font-weight: bold;
     color: #333333;
 }
+
 
 /* =========================
    입력 영역
@@ -163,8 +171,9 @@ select:focus {
     box-shadow: 0 0 0 3px #fff2d1;
 }
 
+
 /* =========================
-   추가 버튼
+   내역 추가 버튼
 ========================= */
 
 #add-btn {
@@ -195,6 +204,7 @@ select:focus {
     outline: 3px solid #ac7718;
     outline-offset: 3px;
 }
+
 
 /* =========================
    수입 · 지출 요약 영역
@@ -230,7 +240,7 @@ select:focus {
     overflow-wrap: anywhere;
 }
 
-/* 합계 카드 */
+/* 잔액 카드 */
 .balance-item {
     background-color: #fff7df;
     border-color: #f1e2b9;
@@ -244,6 +254,7 @@ select:focus {
 #total-balance.negative {
     color: #dc2626;
 }
+
 
 /* =========================
    내역 목록
@@ -261,7 +272,6 @@ table {
     white-space: nowrap;
 }
 
-/* 표 제목 */
 th {
     padding: 14px 10px;
     background-color: #f5f5f5;
@@ -278,19 +288,16 @@ th:last-child {
     border-radius: 0 10px 10px 0;
 }
 
-/* 표 내용 */
 td {
     padding: 16px 10px;
     text-align: center;
     border-bottom: 1px solid #f0f0f0;
 }
 
-/* 금액 오른쪽 정렬 */
 td.amount-cell {
     text-align: right;
 }
 
-/* 마우스를 올렸을 때 */
 tbody tr:hover {
     background-color: #fffdf6;
 }
@@ -322,6 +329,7 @@ tbody tr:hover {
     margin-bottom: 12px;
 }
 
+
 /* =========================
    휴지통 삭제 버튼
 ========================= */
@@ -345,11 +353,187 @@ tbody tr:hover {
     outline-offset: 2px;
 }
 
+
+/* =========================
+   로그인 상태 확인 메시지
+========================= */
+
+#auth-loading {
+    text-align: center;
+    color: #96846b;
+    font-size: 14px;
+    margin-top: 80px;
+}
+
+
+/* =========================
+   로그인 및 회원가입 화면
+========================= */
+
+.auth-section {
+    max-width: 450px;
+    margin: 60px auto 24px;
+}
+
+.auth-title {
+    font-size: 34px;
+    color: #c58a19;
+    font-weight: 900;
+    letter-spacing: -2px;
+    text-align: center;
+    margin: 0 0 8px;
+}
+
+.auth-subtitle {
+    color: #96846b;
+    font-size: 14px;
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.auth-section h2 {
+    text-align: center;
+}
+
+#auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+
+/* =========================
+   로그인 및 회원가입 버튼
+========================= */
+
+#login-btn,
+#signup-btn,
+#logout-btn {
+    font-family: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+}
+
+#login-btn,
+#signup-btn {
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+}
+
+/* 로그인 버튼 */
+#login-btn {
+    border: 1px solid #ffcf57;
+    background-color: #ffcf57;
+    color: #614511;
+}
+
+#login-btn:hover:not(:disabled) {
+    background-color: #f6ba35;
+}
+
+/* 회원가입 버튼 */
+#signup-btn {
+    border: 1px solid #e6b545;
+    background-color: #fffaf0;
+    color: #80632b;
+}
+
+#signup-btn:hover:not(:disabled) {
+    background-color: #fff0c7;
+}
+
+/* 요청 처리 중 버튼 비활성화 */
+#login-btn:disabled,
+#signup-btn:disabled,
+#logout-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+#login-btn:focus-visible,
+#signup-btn:focus-visible,
+#logout-btn:focus-visible {
+    outline: 3px solid #ac7718;
+    outline-offset: 3px;
+}
+
+
+/* =========================
+   인증 결과 메시지
+========================= */
+
+#auth-message {
+    margin: 16px 0 0;
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+    color: #666666;
+}
+
+#auth-message:empty {
+    display: none;
+}
+
+#auth-message.error {
+    color: #dc2626;
+}
+
+#auth-message.success {
+    color: #16803c;
+}
+
+
+/* =========================
+   로그인 사용자 정보
+========================= */
+
+.user-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    margin-bottom: 24px;
+    border: 1px solid #f1e2b9;
+    border-radius: 16px;
+    background-color: #fff7df;
+}
+
+.user-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    font-size: 14px;
+    color: #614511;
+    overflow-wrap: anywhere;
+}
+
+/* 로그아웃 버튼 */
+#logout-btn {
+    flex-shrink: 0;
+    padding: 10px 14px;
+    border: 1px solid #e6d6ad;
+    background-color: #ffffff;
+    color: #80632b;
+    font-size: 13px;
+}
+
+#logout-btn:hover:not(:disabled) {
+    background-color: #ffebbd;
+}
+
+
 /* =========================
    모바일 반응형
 ========================= */
 
 @media (max-width: 600px) {
+
     body {
         padding: 20px 12px;
     }
@@ -364,7 +548,8 @@ tbody tr:hover {
 
     .input-section,
     .summary-section,
-    .list-section {
+    .list-section,
+    .auth-section {
         padding: 20px;
         border-radius: 18px;
     }
@@ -391,6 +576,18 @@ tbody tr:hover {
     td {
         padding: 12px 8px;
     }
+
+    .auth-section {
+        margin-top: 30px;
+    }
+
+    .auth-title {
+        font-size: 30px;
+    }
+
+    .user-section {
+        padding: 14px;
+    }
 }
 
 @media (max-width: 480px) {
@@ -416,6 +613,7 @@ tbody tr:hover {
     }
 }
 
+
 /* 움직임 감소 설정 지원 */
 @media (prefers-reduced-motion: reduce) {
 
@@ -425,7 +623,10 @@ tbody tr:hover {
 
     input,
     select,
-    #add-btn {
+    #add-btn,
+    #login-btn,
+    #signup-btn,
+    #logout-btn {
         transition: none;
     }
 }
